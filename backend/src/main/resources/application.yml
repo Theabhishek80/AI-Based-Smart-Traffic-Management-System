@@ -1,0 +1,26 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: smart-traffic-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/smart_traffic?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:change_me}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:placeholder-not-configured}
+      chat:
+        options:
+          model: ${AI_MODEL:gpt-4o-mini}
+app:
+  openai-api-key: ${OPENAI_API_KEY:}
+  vision-service-url: ${VISION_SERVICE_URL:http://localhost:8001}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
